@@ -4,13 +4,17 @@ A memory-efficient doubly linked list where each node stores a **single pointer 
 
 ## How it works
 
-$$\text{xor\_val} = \text{addr}(\text{prev}) \oplus \text{addr}(\text{next})$$
+```
+xor_val = addr(prev) XOR addr(next)
+```
 
 To move from a current node (knowing where you came from):
 
-$$\text{next} = \text{xor\_val} \oplus \text{addr}(\text{prev})$$
+```
+next = xor_val XOR addr(prev)
+```
 
-Because $A \oplus B \oplus B = A$, this works in both directions. `nullptr` is treated as `0`.
+Because `A XOR B XOR B = A`, this works in both directions. `nullptr` is treated as `0`.
 
 ## Files
 
