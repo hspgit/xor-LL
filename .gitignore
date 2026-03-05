@@ -1,0 +1,19 @@
+# Compiled binaries
+test
+test_asan
+main
+*.o
+*.out
+*.dSYM/
+
+# macOS
+.DS_Store
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build directories
+build/

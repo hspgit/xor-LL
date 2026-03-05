@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build & run tests
+        run: g++ -std=c++17 -Wall -Wextra -o test test.cpp xor_list.cpp && ./test
+
+      - name: Build & run tests (AddressSanitizer)
+        run: g++ -std=c++17 -fsanitize=address,undefined -o test_asan test.cpp xor_list.cpp && ./test_asan
